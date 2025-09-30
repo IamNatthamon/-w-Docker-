@@ -1,0 +1,18 @@
+﻿fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+python-multipart
+
+# สำหรับ Ultralytics YOLO ซึ่งเป็นไลบรารีตรวจจับวัตถุ
+# ปกติแล้ว Ultralytics จะติดตั้ง PyTorch ที่เหมาะกับระบบโดยอัตโนมัติ
+# แต่เราสามารถระบุ PyTorch เวอร์ชัน CPU-only ได้ด้วย
+ultralytics==8.2.0
+
+# หากต้องการติดตั้ง PyTorch เวอร์ชัน CPU-only อย่างชัดเจน
+# คุณสามารถเพิ่มบรรทัดนี้ได้ ซึ่งจะช่วยให้แน่ใจว่ามันจะไม่พยายามติดตั้ง CUDA
+torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+
+# *หมายเหตุ: ถ้า `ultralytics` บังคับติดตั้ง PyTorch เวอร์ชัน GPU 
+# (ตามที่เกิดขึ้นในหน้าจอแรกของคุณ) ให้คุณตรวจสอบเอกสารของ Ultralytics 
+# หรือลองติดตั้ง PyTorch เวอร์ชัน CPU ก่อนหน้าที่จะติดตั้ง ultralytics*
